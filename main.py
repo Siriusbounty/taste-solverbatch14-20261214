@@ -1,23 +1,20 @@
-#!/usr/bin/env python3
-"""Taste of Home: one line, one trick. Writes /output/entry.txt."""
+"""Write the one-line Taste of Home entry to /output/entry.txt."""
 
-import os
+from pathlib import Path
 
 ENTRY = (
-    "Mie goreng Jawa: bakar kecap manis di wajan besi panas sampai "
-    "berbuih karamel sebelum mie masuk—wangi gosong-manisnya manggil "
-    "pulang; perut jawab duluan, kaki belakangan."
+    "Mie Goreng Jawa: let kecap manis caramelize in a smoking iron wok "
+    "before the noodles go in, so every strand turns glossy, smoky, and "
+    "sticky-sweet like a midnight street stall."
 )
 
 
 def main() -> None:
-    assert 1 <= len(ENTRY) <= 200, len(ENTRY)
     assert "\n" not in ENTRY
-    out_dir = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(ENTRY + "\n")
-    print(ENTRY)
+    assert 1 <= len(ENTRY) <= 200
+    output = Path("/output/entry.txt")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
